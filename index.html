@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Page ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #e0c3fc, #8ec5fc);
+            color: #4a4a4a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .icon-top {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        h1 {
+            color: #6c5ce7;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 15.5px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+        .img-display {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(108, 92, 231, 0.2);
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #5b4bc4;
+            transform: translateY(-2px);
+        }
+        
+        .quiz-option {
+            background: #f1f2f6;
+            border: 2px solid #ced6e0;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .quiz-option:hover {
+            background: #e4e7eb;
+            border-color: #a29bfe;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Satu Audio Player Utama -->
+    <audio id="audioPlayer"></audio>
+
+    <div class="container">
+
+        <!-- HALAMAN 1: UCAPAN SELAMAT MELIHAT -->
+        <div id="page1" class="page active">
+            <div class="icon-top">👋</div>
+            <h1>Selamat Datang! ✨</h1>
+            <p style="text-align: center;">Halo! Selamat melihat-lihat halaman web random yang sengaja dibuat khusus buat anak ss ini. 
+
+            Sebelum lanjut, pastiin volume HP kamu udah aktif ya, terus klik tombol di bawah!</p>
+            <!-- Di klik pertama, memicu lagu mp3awal.mp3 -->
+            <button class="btn" onclick="gantiLaguDanHalaman('mp3awal', 2)">Mulai Lihat 🚀</button>
+        </div>
+
+        <!-- HALAMAN 2: FOTO 1 & 2 + MOTIVASI -->
+        <div id="page2" class="page">
+            <div class="icon-top">📸</div>
+            <h1>Momen Seru #1</h1>
+            <img src="aset/foto1.jpeg" class="img-display">
+            <img src="aset/foto2.jpeg" class="img-display">
+            <p>poto ma sapa aku ini ya kok lucuuuu
+
+            **Motivasi buat kamu:** "Jangan pernah ngerasa takut ya. Contoh aku jadi orang yang pemberani hheheh" 🌟</p>
+            <!-- Mengganti lagu menjadi mp3.1.mp3 -->
+            <button class="btn" onclick="gantiLaguDanHalaman('mp3.1', 3)">Lanjut Halaman 3 ➡️</button>
+        </div>
+
+        <!-- HALAMAN 3: FOTO 3 & 4 + MOTIVASI -->
+        <div id="page3" class="page">
+            <div class="icon-top">✨</div>
+            <h1>Momen Seru #2</h1>
+            <img src="aset/foto3.jpeg" class="img-display">
+            <img src="aset/foto4.jpeg" class="img-display">
+            <p>Dua foto ini juga gak kalah random dan seru, salah satu momen favorit sih!
+
+            **Motivasi buat kamu:** "ingat kali sama poto ini. aku yang ngajak poto duluan lagi wkwkwkw" 🚀</p>
+            <!-- Mengganti lagu menjadi mp3.2.mp3 -->
+            <button class="btn" onclick="gantiLaguDanHalaman('mp3.2', 4)">Lanjut Halaman 4 ➡️</button>
+        </div>
+
+        <!-- HALAMAN 4: FOTO 5 + MOTIVASI AKHIR -->
+        <div id="page4" class="page">
+            <div class="icon-top">☘️</div>
+            <h1>Last Photo 📸</h1>
+            <img src="aset/foto5.jpeg" class="img-display">
+            <p>Nah ini foto kelima, sengaja ditaruh terpisah biar makin spesial!
+
+            **Motivasi Akhir:** "Intinya, terima kasih ya uda mau kenal ma anak sk yang kampung nya da serasa kota" 🌈☀️</p>
+            <!-- Mengganti lagu menjadi mp3.3.mp3 -->
+            <button class="btn" onclick="gantiLaguDanHalaman('mp3.3', 5)">Main Tebak-tebakan Lucu 🎮</button>
+        </div>
+
+        <!-- HALAMAN 5: GAME TEBAK-TEBAKAN -->
+        <div id="page5" class="page">
+            <div class="icon-top">🧩</div>
+            <h1>Tebakan Lucu 🤔</h1>
+            <p style="text-align: center; font-weight: bold; font-size: 17px; color: #6c5ce7;">
+                "Kampung-kampung apa yang suka banjir dan susah jaringan hayooooo?"
+            </p>
+            
+            <div class="quiz-option" onclick="jawabKuis(false)">Kampung Baru</div>
+            <div class="quiz-option" onclick="jawabKuis(false)">Kampung Durian Runtuh</div>
+            <div class="quiz-option" onclick="jawabKuis(true)">ss</div>
+            <div class="quiz-option" onclick="jawabKuis(false)">Campina</div>
+        </div>
+
+        <!-- HALAMAN 6: HALAMAN PENUTUP -->
+        <div id="page6" class="page">
+            <div class="icon-top">🏆</div>
+            <h1>Yeee Berhasil! 🎉</h1>
+            <p style="text-align: center;">Wkwk bener banget! Jawabannya emang **ss**! Plesetan receh tapi masuk akal juga ya 😂
+
+            Makasih banyak ya udah mau sempetin waktu buat buka web ini sampai akhir.! 😎✨</p>
+            <!-- Kalau mau ngulang dari awal, balik ke lagu mp3awal.mp3 -->
+            <button class="btn" onclick="gantiLaguDanHalaman('mp3awal', 1)" style="background: #a29bfe;">Ulangi dari Awal 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        var player = document.getElementById("audioPlayer");
+
+        // Fungsi pintar membaca string nama file musik dan mengaktifkan LOOP otomatis
+        function gantiLaguDanHalaman(namaFileLagu, halamanTujuan) {
+            // Memanggil file berdasarkan string nama yang dikirimkan
+            player.src = "aset/" + namaFileLagu + ".mp3";
+            
+            // Kunci agar lagu otomatis looping/mengulang terus saat habis
+            player.loop = true; 
+            
+            player.play().catch(function(e) { 
+                console.log("Musik butuh klik pertama user."); 
+            });
+
+            // Pindah halaman
+            pindahHalaman(halamanTujuan);
+        }
+
+        function pindahHalaman(nomorHalaman) {
+            var halaman = document.getElementsByClassName("page");
+            for (var i = 0; i < halaman.length; i++) {
+                halaman[i].classList.remove("active");
+            }
+            document.getElementById("page" + nomorHalaman).classList.add("active");
+            
+            // Saat masuk halaman game kuis (halaman 5), otomatis putar mp3.4.mp3
+            if (nomorHalaman === 5) {
+                player.src = "aset/mp3.4.mp3";
+                player.loop = true;
+                player.play().catch(function(e){});
+            }
+        }
+
+        function jawabKuis(apakahBenar) {
+            if (apakahBenar) {
+                alert("Wwkwk betul banget! 🎯 Jawaban kamu top!");
+                // Saat benar dan masuk halaman penutup (halaman 6), otomatis putar mp3.5.mp3
+                gantiLaguDanHalaman('mp3.5', 6); 
+            } else {
+                alert("Salah kaprah! Tebak lagi dong, masa ga tau 🤪");
+            }
+        }
+    </script>
+</body>
+</html>
